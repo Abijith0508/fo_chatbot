@@ -5,6 +5,8 @@ import org.springframework.stereotype.Component;
 
 @Component
 public class PlainTextPasswordEncoder implements PasswordEncoder {
+    
+
     @Override
     public String encode(CharSequence rawPassword) {
         System.out.println(rawPassword);
@@ -14,7 +16,7 @@ public class PlainTextPasswordEncoder implements PasswordEncoder {
     @Override
     public boolean matches(CharSequence rawPassword, String storedPassword) {
         System.out.println(rawPassword.toString());
-        System.out.println("aa" + storedPassword);
+        System.out.println(storedPassword);
 
         return rawPassword.toString().equals(storedPassword);
     }

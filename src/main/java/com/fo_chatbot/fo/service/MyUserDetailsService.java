@@ -14,13 +14,17 @@ import com.fo_chatbot.fo.repository.UserRepository;
 
 @Service
 public class MyUserDetailsService implements UserDetailsService {
-    // @Autowired
-    private UserRepository userRepository;
+    private final UserRepository userRepository;
+
+    public MyUserDetailsService(UserRepository userRepository) {
+        this.userRepository = userRepository;
+    }
 
     @Override
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException{
         Optional<FoUser> user = userRepository.findByUname(username);
-        
+        System.out.println("Loading user: " + username);
+
         if(user.isEmpty()){
             System.out.println("user not found");
             throw new UsernameNotFoundException("user not found: " + username);
@@ -28,4 +32,6 @@ public class MyUserDetailsService implements UserDetailsService {
 
         return new UserPrincipal(user.get());
     }
+
+    
 }

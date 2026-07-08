@@ -22,6 +22,9 @@ public class SecurityConfig{
     @Autowired
     private MyUserDetailsService myUserDetailsService;
 
+    @Autowired
+    private PlainTextPasswordEncoder passwordEncoder;
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception{
         return http.csrf(customizer -> customizer.disable())
@@ -34,7 +37,7 @@ public class SecurityConfig{
     @Bean
     public AuthenticationProvider authenticationProvider(){
         DaoAuthenticationProvider provider = new DaoAuthenticationProvider(myUserDetailsService);
-        provider.setPasswordEncoder(NoOpPasswordEncoder.getInstance());
+        provider.setPasswordEncoder(passwordEncoder);
         return provider; 
     }
 }
