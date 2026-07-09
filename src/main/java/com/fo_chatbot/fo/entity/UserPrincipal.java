@@ -12,8 +12,8 @@ public class UserPrincipal implements UserDetails{
 
     public UserPrincipal(FoUser user){
         this.user = user;
-    }
-
+    } 
+    
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities(){
         return Collections.singleton(new SimpleGrantedAuthority("USER"));

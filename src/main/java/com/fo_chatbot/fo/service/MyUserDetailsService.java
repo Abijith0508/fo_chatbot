@@ -8,6 +8,7 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
+import com.fo_chatbot.fo.dto.LoginDTO;
 import com.fo_chatbot.fo.entity.FoUser;
 import com.fo_chatbot.fo.entity.UserPrincipal;
 import com.fo_chatbot.fo.repository.UserRepository;
