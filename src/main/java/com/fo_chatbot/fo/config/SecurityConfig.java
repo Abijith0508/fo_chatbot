@@ -22,8 +22,10 @@ import com.fo_chatbot.fo.service.MyUserDetailsService;
 @EnableWebSecurity
 public class SecurityConfig{ 
     private MyUserDetailsService myUserDetailsService;
- 
     private PlainTextPasswordEncoder passwordEncoder;
+
+    @Autowired
+    private JWTFilter jwtfilter;
 
     public SecurityConfig(MyUserDetailsService myUserDetailsService, PlainTextPasswordEncoder passwordEncoder){
         this.myUserDetailsService = myUserDetailsService;

@@ -21,10 +21,10 @@ public class UserController {
     private UserService service; 
 
     @PostMapping("/login") 
-    public LoginDTO loginUser(@RequestBody LoginDTO req){
-        System.out.println(req);
-        service.verify(req);
-        return req;
+    public String loginUser(@RequestBody LoginDTO req){
+        // System.out.println(req);
+        return service.verify(req);
+        
     }
 }
 
