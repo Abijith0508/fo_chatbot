@@ -22,19 +22,20 @@ import io.jsonwebtoken.security.Keys;
 
 @Service
 public class JWTService { 
-    @Value("${jwt.secret}")
+    // @Value("${jwt.secret}")
     private String secret;
 
-    // public JWTService(){
-    //     try{
-    //         KeyGenerator keyGen = KeyGenerator.getInstance("HmacSHA256");
-    //         SecretKey sk = keyGen.generateKey();
-    //         secret = Base64.getEncoder().encodeToString(sk.getEncoded());
-    //     }
-    //     catch (NoSuchAlgorithmException exp){
-    //         throw new RuntimeException(exp);
-    //     }
-    // }
+    public JWTService(){
+        try{
+            KeyGenerator keyGen = KeyGenerator.getInstance("HmacSHA256");
+            SecretKey sk = keyGen.generateKey();
+            secret = Base64.getEncoder().encodeToString(sk.getEncoded());
+            System.out.println(secret);
+        }
+        catch (NoSuchAlgorithmException exp){
+            throw new RuntimeException(exp);
+        }
+    }
 
 
     public String generateToken(String username){
@@ -54,21 +55,34 @@ public class JWTService {
         byte[] keyBytes = Decoders.BASE64.decode(secret);
         return Keys.hmacShaKeyFor(keyBytes);
     }
-
-    public String extractUsername(String token){
-        return extractClaim(token, getSubject);
+    
+    private Claims extractAllClaims(String token) {
+        return Jwts.parser()
+                .verifyWith((SecretKey) getKey())
+                .build()
+                .parseSignedClaims(token)
+                .getPayload();
     }
 
-    private <T> T extraClaim(String token, Function<Claims, T> claimResolver){
+    private <T> T extractClaim(String token, Function<Claims, T> claimResolver){
         final Claims claims = extractAllClaims(token);
         return claimResolver.apply(claims);
     }
 
-    private Claims extractAllClaims(String token){
-        return Jwts.parser().
+
+    public String extractUsername(String token) {
+        return extractClaim(token, Claims::getSubject);
     }
 
-    public boolean validate(String token, UserDetails userdetails){
-        return true;
+    private boolean isTokenExpired(String token) {
+        return extractClaim(token, Claims::getExpiration)
+                .before(new Date());
+    }
+
+    public boolean validate(String token, UserDetails userDetails) {
+        String username = extractUsername(token);
+
+        return username.equals(userDetails.getUsername())
+                && !isTokenExpired(token);
     }
 }

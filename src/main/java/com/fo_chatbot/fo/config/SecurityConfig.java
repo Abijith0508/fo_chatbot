@@ -11,9 +11,9 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.authentication.configuration.AuthenticationConfiguration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity; 
-import org.springframework.security.config.http.SessionCreationPolicy; 
-import org.springframework.security.crypto.password.NoOpPasswordEncoder;
+import org.springframework.security.config.http.SessionCreationPolicy;  
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
 
 import com.fo_chatbot.fo.service.MyUserDetailsService;
  
@@ -38,8 +38,9 @@ public class SecurityConfig{
          .authorizeHttpRequests(request -> request
             .requestMatchers("/user/login").permitAll()
             .anyRequest().authenticated())
-         .httpBasic(Customizer.withDefaults())
+        //  .httpBasic(Customizer.withDefaults())
          .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+         .addFilterBefore(jwtfilter, UsernamePasswordAuthenticationFilter.class)
          .build();
     }
 
